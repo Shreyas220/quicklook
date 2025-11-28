@@ -1,6 +1,28 @@
 [package]
-name = "quicklook"
+name = "pk-index"
 version = "0.1.0"
-edition = "2024"
+edition = "2021"
+description = "Embedded primary key to file location index for data lake engines"
+license = "MIT OR Apache-2.0"
 
 [dependencies]
+# Error handling - derive macros for custom error types
+thiserror = "1.0"
+
+# Small buffer optimization - avoid heap for keys <= 16 bytes
+smallvec = "1.11"
+
+# Fast hashing - for bucket routing, bloom filters, checksums
+xxhash-rust = { version = "0.8", features = ["xxh3"] }
+
+# Serialization - for manifest (JSON format)
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[dev-dependencies]
+# For testing
+tempfile = "3.8"
+
+[lib]
+name = "pk_index"
+path = "src/lib.rs"
